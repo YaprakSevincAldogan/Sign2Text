@@ -34,7 +34,7 @@ This project implements a sign language gesture recognition system that processe
 
 1. Clone the repository:
 ```bash
-git clone 
+git clone https://github.com/YaprakSevincAldogan/Sign2Text
 cd Sign2Text
 ```
 
