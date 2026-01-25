@@ -209,7 +209,3 @@ This project is licensed under the MIT License.
 - [MediaPipe](https://google.github.io/mediapipe/) - Hand tracking and landmark detection
 - [OpenCV](https://opencv.org/) - Computer vision and video processing
 - [scikit-learn](https://scikit-learn.org/) - Machine learning algorithms
-
----
-
-Developed by Yaprak

@@ -6,7 +6,7 @@ DATA_DIR = './data/raw_images'
 if not os.path.exists(DATA_DIR):
     os.makedirs(DATA_DIR)
 
-number_of_classes = 3     # Total number of classes (e.g., A, B, C)
+number_of_classes = 36     # Total number of classes (e.g., A, B, C)
 dataset_size = 100        # Number of images per class
 
 # --- CAMERA SETUP ---
@@ -14,7 +14,7 @@ cap = cv2.VideoCapture(0)
 
 # Loop through each class ID
 for j in range(number_of_classes):
-    #for j in range(1, 2):
+#for j in [25]:
     if not cap.isOpened():
         print("Error: Could not open webcam.")
         break

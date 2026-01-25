@@ -63,7 +63,6 @@ for dir_ in os.listdir(DATA_DIR):
         if results.multi_hand_landmarks:
             # Assume only one hand is present in the image
             for hand_landmarks in results.multi_hand_landmarks:
-                
                 ''' # --- VISUALIZATION ---
                 if len(data) % 100 == 0:  # Show every 100th processed image
                     plt.figure() 
@@ -100,8 +99,8 @@ for dir_ in os.listdir(DATA_DIR):
                     data_aux.append(x - min(x_))
                     data_aux.append(y - min(y_))
 
-            data.append(data_aux)
-            labels.append(dir_) # The folder name acts as the label
+        data.append(data_aux)
+        labels.append(dir_) # The folder name acts as the label
 
 # --- SAVE DATA ---
 # Serialize the processed data and labels into a pickle file
