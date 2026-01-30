@@ -3,6 +3,7 @@ import pickle
 import mediapipe as mp
 import cv2
 import matplotlib.pyplot as plt
+import numpy as np
 
 # --- CONFIGURATION ---
 DATA_DIR = './data/raw_images'
@@ -18,6 +19,8 @@ hands = mp_hands.Hands(static_image_mode=True, min_detection_confidence=0.3)
 
 data = []
 labels = []
+
+ENABLE_AUGMENTATION = True 
 
 # --- PROCESSING LOOP ---
 print("Starting image processing... This might take a while.")
@@ -99,11 +102,27 @@ for dir_ in os.listdir(DATA_DIR):
                     data_aux.append(x - min(x_))
                     data_aux.append(y - min(y_))
 
-        data.append(data_aux)
-        labels.append(dir_) # The folder name acts as the label
+        # Only add data if hand was detected (data_aux is not empty)
+        if len(data_aux) > 0:
+            # Add original data
+            data.append(data_aux)
+            labels.append(dir_)
+            
+            # --- DATA AUGMENTATION (Optional) ---
+            # Add slight variations to increase robustness
+            if ENABLE_AUGMENTATION:
+                # Augmentation 1: Add small noise
+                augmented_1 = [coord + np.random.normal(0, 0.01) for coord in data_aux]
+                data.append(augmented_1)
+                labels.append(dir_)
+                
+                # Augmentation 2: Scale slightly
+                scale_factor = np.random.uniform(0.95, 1.05)
+                augmented_2 = [coord * scale_factor for coord in data_aux]
+                data.append(augmented_2)
+                labels.append(dir_)
 
 # --- SAVE DATA ---
-# Serialize the processed data and labels into a pickle file
 f = open(PICKLE_PATH, 'wb')
 pickle.dump({'data': data, 'labels': labels}, f)
 f.close()
