@@ -19,7 +19,7 @@ data_dict = pickle.load(open('./data/data.pickle', 'rb'))
 data = []
 labels = []
 for sample, label in zip(data_dict['data'], data_dict['labels']):
-    if len(sample) == 42:
+    if len(sample) == 63:
         data.append(sample)
         labels.append(label)
 

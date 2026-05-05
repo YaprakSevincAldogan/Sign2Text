@@ -49,6 +49,7 @@ for dir_ in os.listdir(DATA_DIR):
         data_aux = []
         x_ = []
         y_ = []
+        z_ = []
 
         full_path = os.path.join(class_path, img_path)
         img = cv2.imread(full_path)
@@ -87,8 +88,10 @@ for dir_ in os.listdir(DATA_DIR):
                 for i in range(len(hand_landmarks.landmark)):
                     x = hand_landmarks.landmark[i].x
                     y = hand_landmarks.landmark[i].y
+                    z = hand_landmarks.landmark[i].z
                     x_.append(x)
                     y_.append(y)
+                    z_.append(z)
 
                     #Shows the coordinates of each landmark
                     #print(hand_landmarks.landmark[i])
@@ -96,11 +99,15 @@ for dir_ in os.listdir(DATA_DIR):
                 # --- NORMALIZATION ---
                 # Normalize coordinates relative to the minimum x and y values
                 # This makes the model invariant to the hand's position in the frame
+                # z is normalized relative to its own min (depth relative to wrist)
+                z_min = min(z_)
                 for i in range(len(hand_landmarks.landmark)):
                     x = hand_landmarks.landmark[i].x
                     y = hand_landmarks.landmark[i].y
+                    z = hand_landmarks.landmark[i].z
                     data_aux.append(x - min(x_))
                     data_aux.append(y - min(y_))
+                    data_aux.append(z - z_min)
 
         # Only add data if hand was detected (data_aux is not empty)
         if len(data_aux) > 0:
